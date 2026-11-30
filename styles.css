@@ -1,0 +1,155 @@
+:root{--ink:#0e1424;--navy:#101a3a;--blue:#2f4bdb;--blue-dark:#2339b0;--bg:#f4f6fb;--card:#fff;--line:#e1e5ef;--text-2:#5b6478;--amber:#ffb020;--danger:#c0392b;--r-lg:20px;--r-md:12px;--wrap:1200px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:60}
+.skip-link:focus{top:12px}
+h1,h2,h3{font-family:"Sora","Plus Jakarta Sans",sans-serif;margin:0;letter-spacing:-.02em;line-height:1.15}
+
+.demo-strip{background:var(--amber);color:var(--ink);text-align:center;padding:7px 12px;font-size:13px;font-weight:600}
+.site-header{position:sticky;top:0;z-index:10;height:72px;padding:0 max(5%,calc((100% - var(--wrap))/2));display:grid;grid-template-columns:auto minmax(0,520px) auto;justify-content:space-between;gap:24px;align-items:center;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font:700 22px "Sora",sans-serif;letter-spacing:.1em;text-decoration:none}
+.brand span{color:var(--blue)}
+.search{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid transparent;border-radius:999px;padding:0 18px;color:var(--text-2)}
+.search:focus-within{border-color:var(--blue);background:#fff}
+.search input{border:0;outline:0;background:transparent;padding:12px 0;width:100%;font:14px "Plus Jakarta Sans";color:var(--ink)}
+.cart-trigger{display:flex;align-items:center;gap:8px;border:0;background:var(--ink);padding:10px 16px;border-radius:999px;font:600 14px "Plus Jakarta Sans";color:#fff;cursor:pointer;transition:background .2s}
+.cart-trigger:hover{background:var(--blue)}
+.cart-count{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--amber);color:var(--ink);font-size:12px;font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:999px;font:600 15px "Plus Jakarta Sans";text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-light{background:rgba(255,255,255,.12);color:#fff}
+.btn-light:hover{background:rgba(255,255,255,.22)}
+
+.hero{background:var(--navy);color:#fff}
+.hero-inner{max-width:var(--wrap);margin:0 auto;padding:64px 5%;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,4.8vw,60px)}
+.hero p{max-width:440px;color:#b9c2e0;font-size:17px;margin:20px 0 32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-photos{position:relative;aspect-ratio:5/4}
+.hero-photos img{position:absolute;object-fit:cover;border-radius:var(--r-lg)}
+.photo-main{inset:0 22% 0 0;width:78%;height:100%}
+.photo-side{right:0;bottom:-6%;width:46%;height:56%;border:6px solid var(--navy)}
+
+.trust{max-width:var(--wrap);margin:28px auto 0;padding:0 5%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;display:flex;flex-direction:column}
+.trust strong{font-size:15px}
+.trust span{font-size:13px;color:var(--text-2)}
+
+.block{max-width:var(--wrap);margin:0 auto;padding:64px 5% 8px}
+#shop{padding-bottom:88px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:26px}
+.section-heading h2{font-size:clamp(26px,3vw,34px)}
+.muted{margin:0;font-size:14px;color:var(--text-2)}
+
+.category-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:end;aspect-ratio:4/3;border:0;border-radius:var(--r-lg);overflow:hidden;padding:0;cursor:pointer;text-align:left;background:var(--navy);color:#fff;font:inherit}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tile:hover img{transform:scale(1.06)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,20,36,.82),rgba(14,20,36,0) 65%)}
+.tile span{position:relative;z-index:1;padding:16px 18px}
+.tile strong{display:block;font:600 16px "Sora",sans-serif}
+.tile small{font-size:13px;color:#c9d1ec}
+
+.shop-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.filters{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.filters h3{font-size:14px;margin-bottom:12px}
+.filters h3:not(:first-child){margin-top:24px}
+.category-list{display:flex;flex-direction:column;gap:2px}
+.category-chip{display:flex;justify-content:space-between;gap:8px;border:0;background:transparent;border-radius:10px;padding:9px 12px;font:500 14px "Plus Jakarta Sans";cursor:pointer;color:var(--text-2);text-align:left}
+.category-chip:hover{background:var(--bg);color:var(--ink)}
+.category-chip.active{background:var(--blue);color:#fff}
+.filters select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font:14px "Plus Jakarta Sans";color:var(--ink)}
+.notice{padding:14px 18px;border-radius:var(--r-md);background:#fbe5e1;color:var(--danger);font-size:14px;margin-bottom:20px}
+
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product-card{min-width:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:box-shadow .25s,transform .25s}
+.product-card:hover{box-shadow:0 14px 34px rgba(16,26,58,.12);transform:translateY(-3px)}
+.product-visual{position:relative;aspect-ratio:1/1;background:#e9edf6;overflow:hidden}
+.product-image{width:100%;height:100%;object-fit:cover;display:block}
+.stock-tag{position:absolute;left:12px;top:12px;z-index:1;background:var(--amber);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.stock-tag.out{background:var(--ink);color:#fff}
+.product-info{padding:16px;display:flex;flex-direction:column;flex:1}
+.product-category{font-size:13px;color:var(--text-2)}
+.product-name{font:600 16px/1.3 "Plus Jakarta Sans",sans-serif;letter-spacing:0;margin:2px 0 14px}
+.product-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.product-price{font:700 16px "Sora",sans-serif}
+.add-button{border:0;background:var(--blue);border-radius:999px;padding:9px 16px;font:600 13px "Plus Jakarta Sans";color:#fff;cursor:pointer;transition:background .2s}
+.add-button:hover:not(:disabled){background:var(--blue-dark)}
+.add-button:disabled{background:var(--line);color:var(--text-2);cursor:not-allowed}
+.empty-state{grid-column:1/-1;text-align:center;color:var(--text-2);padding:60px 0}
+.skeleton .product-visual,.skeleton .line{background:linear-gradient(90deg,#e6eaf3 25%,#f1f4fa 50%,#e6eaf3 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+.skeleton .line{height:14px;border-radius:6px;margin:14px 16px 0}
+.skeleton .line.short{width:45%;margin-bottom:16px}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+.about-section{background:var(--navy);color:#fff;padding:80px 5%;margin-top:0}
+.about-inner{max-width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-section h2{font-size:clamp(26px,3vw,36px)}
+.about-section p{color:#b9c2e0;margin:0 0 14px;font-size:16px}
+
+.site-footer{background:var(--ink);color:#b9c2e0;padding:56px max(5%,calc((100% - var(--wrap))/2)) 24px}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:40px;padding-bottom:32px;border-bottom:1px solid #243052}
+.site-footer .brand{color:#fff}
+.footer-top p{font-size:14px;margin:10px 0 0;max-width:320px}
+.footer-top nav{display:flex;flex-direction:column;gap:8px}
+.footer-top nav a{text-decoration:none;font-size:14px}
+.footer-top nav a:hover{color:#fff}
+.footer-top strong{color:#fff;font-size:14px}
+.footer-bottom{padding-top:20px;font-size:13px}
+
+.overlay{position:fixed;inset:0;background:rgba(14,20,36,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.overlay.visible{opacity:1;pointer-events:auto}
+.cart-drawer{position:fixed;z-index:31;right:0;top:0;height:100%;width:min(440px,100%);background:var(--card);padding:26px;transform:translateX(105%);transition:transform .28s;display:flex;flex-direction:column;visibility:hidden}
+.cart-drawer.open{transform:none;visibility:visible}
+.drawer-head,.dialog-head{display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2{font-size:24px}
+.icon-button{border:0;background:transparent;font-size:30px;line-height:1;cursor:pointer;color:var(--ink);width:40px;height:40px;border-radius:50%}
+.icon-button:hover{background:var(--bg)}
+.cart-items{flex:1;overflow:auto;margin:18px 0}
+.empty-cart{color:var(--text-2);margin-top:30px}
+.cart-row{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-row img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.cart-row strong{font-size:14px;display:block}
+.cart-row small{display:block;color:var(--text-2);margin-top:2px}
+.remove-link{border:0;background:none;padding:0;margin-top:6px;font:500 12px "Plus Jakarta Sans";color:var(--text-2);text-decoration:underline;cursor:pointer}
+.quantity-controls{display:flex;align-items:center;gap:10px}
+.quantity-controls button{border:1px solid var(--line);background:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+.quantity-controls button:hover{border-color:var(--ink)}
+.cart-bottom{border-top:1px solid var(--line);padding-top:18px}
+.total-line,.checkout-summary{display:flex;justify-content:space-between;margin-bottom:16px;font-size:15px}
+.checkout-button{width:100%;padding:15px;background:var(--blue);color:#fff;border:0;border-radius:999px;font:600 15px "Plus Jakarta Sans";cursor:pointer;transition:background .2s}
+.checkout-button:hover:not(:disabled){background:var(--blue-dark)}
+.checkout-button:disabled{opacity:.45;cursor:not-allowed}
+.small-note{font-size:13px;color:var(--text-2)}
+.cart-bottom .small-note{text-align:center;margin:12px 0 0}
+
+dialog{border:0;padding:0;width:min(460px,calc(100% - 28px));border-radius:var(--r-lg);background:var(--card);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(14,20,36,.6)}
+.checkout-form,.success-content{padding:28px}
+.dialog-head h2,.success-content h2{font-size:24px}
+.checkout-form label{display:block;font-size:14px;font-weight:600;margin:18px 0}
+.checkout-form input{display:block;width:100%;padding:13px 14px;margin-top:8px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;font:15px "Plus Jakarta Sans";outline-color:var(--blue)}
+.optional{color:var(--text-2);font-weight:400}
+.checkout-summary{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.form-message{font-size:13px;color:var(--danger);margin:12px 0 0}
+.success-content{text-align:center}
+.success-mark{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#dfe5fb;color:var(--blue);font-size:24px;margin:0 auto 18px}
+.success-content>p{color:var(--text-2);margin:8px 0 18px}
+.order-reference{display:flex;justify-content:space-between;background:var(--bg);padding:13px 16px;border-radius:var(--r-md);margin:8px 0;font-size:14px}
+.success-content .checkout-button{margin-top:20px}
+
+.toast-region{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;animation:toast-in .25s}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}}
+
+@media(max-width:980px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-inner{grid-template-columns:1fr;gap:40px;padding-top:44px}.hero-photos{max-width:520px}.about-inner{grid-template-columns:1fr;gap:20px}.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.shop-layout{grid-template-columns:1fr}.filters{position:static;padding:16px}.category-list{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}.category-chip{white-space:nowrap;background:var(--bg)}.filters h3:not(:first-child){margin-top:16px}}
+@media(max-width:620px){.site-header{height:auto;padding:12px 5%;grid-template-columns:1fr auto;gap:10px}.search{grid-column:1/-1;grid-row:2}.cart-label{display:none}.trust{grid-template-columns:1fr}.product-grid{gap:12px}.product-info{padding:12px}.add-button{padding:8px 12px}.footer-top{grid-template-columns:1fr}.category-tiles{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
