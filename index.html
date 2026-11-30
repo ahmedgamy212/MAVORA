@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a3a">
+  <meta name="description" content="MAVORA is a fictional demo store for tech, home and everyday essentials. Portfolio project, no real payments.">
+  <title>MAVORA — Everything you need, all in one place</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f4bdb'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#shop">Skip to products</a>
+  <div class="demo-strip">Portfolio demo store. No real payments or deliveries.</div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="MAVORA home">MAVORA<span>.</span></a>
+    <label class="search"><span class="sr-only">Search products</span>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search for products" autocomplete="off">
+    </label>
+    <button class="cart-trigger" id="open-cart" aria-label="Open shopping bag">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="cart-label">Bag</span><span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>Smart picks for the way you live.</h1>
+          <p>Tech, home and everyday essentials in one place. Check live stock and order in a few taps.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shop">Shop now</a>
+            <a class="btn btn-light" href="#categories-section">Browse categories</a>
+          </div>
+        </div>
+        <div class="hero-photos" aria-hidden="true">
+          <img class="photo-main" src="assets/photos/hero-1.jpg" onerror="this.onerror=null;this.src='assets/products/PRD001.svg'" alt="">
+          <img class="photo-side" src="assets/photos/hero-2.jpg" onerror="this.onerror=null;this.src='assets/products/PRD004.svg'" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="Store highlights">
+      <div><strong>Live stock</strong><span>Updates after every order</span></div>
+      <div><strong>Easy checkout</strong><span>Name and email only</span></div>
+      <div><strong>Demo store</strong><span>No payments, no deliveries</span></div>
+    </section>
+
+    <section class="block" id="categories-section">
+      <div class="section-heading"><h2>Shop by category</h2></div>
+      <div class="category-tiles" id="category-tiles"></div>
+    </section>
+
+    <section class="block" id="shop">
+      <div class="section-heading">
+        <h2>All products</h2>
+        <p class="muted" id="product-count" aria-live="polite">Loading products…</p>
+      </div>
+      <div class="shop-layout">
+        <aside class="filters" aria-label="Filters">
+          <h3>Categories</h3>
+          <div class="category-list" id="categories" role="group" aria-label="Filter by category"></div>
+          <h3>Sort by</h3>
+          <select id="sort"><option value="name">Name: A to Z</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
+        </aside>
+        <div>
+          <div class="notice" id="notice" role="status" hidden></div>
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-inner">
+        <h2>A store concept, built as a data project</h2>
+        <div>
+          <p>MAVORA is a fictional e-commerce store made for a data analytics portfolio. The storefront reads products and stock from a Supabase database, and every demo order is written back for analysis.</p>
+          <p>Products, orders and customer details are for demonstration only. Please use fictional names and emails.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div><a class="brand" href="#top">MAVORA<span>.</span></a><p>Everything you need, all in one place.</p></div>
+      <nav aria-label="Footer"><strong>Explore</strong><a href="#categories-section">Categories</a><a href="#shop">All products</a><a href="#about">About</a></nav>
+      <div><strong>Demo notice</strong><p>No real payments, deliveries or fulfilment. Do not enter personal or payment information.</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 MAVORA Demo. Portfolio project.</div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head"><h2>Your bag <span id="drawer-count">(0)</span></h2><button class="icon-button" id="close-cart" aria-label="Close bag">×</button></div>
+    <div class="cart-items" id="cart-items"><p class="empty-cart">Your bag is empty.</p></div>
+    <div class="cart-bottom">
+      <div class="total-line"><span>Subtotal</span><strong id="cart-total">EGP 0.00</strong></div>
+      <button class="checkout-button" id="checkout-open" disabled>Continue to checkout</button>
+      <p class="small-note">Demo checkout only. No payment collected.</p>
+    </div>
+  </aside>
+
+  <dialog id="checkout-dialog">
+    <form id="checkout-form" class="checkout-form">
+      <div class="dialog-head"><h2>Complete your order</h2><button type="button" class="icon-button" id="checkout-close" aria-label="Close">×</button></div>
+      <p class="small-note">Use fictional details only. Do not enter real personal or payment information.</p>
+      <label>Name<input name="full_name" maxlength="120" required placeholder="Demo Customer"></label>
+      <label>Email <span class="optional">(optional, for your confirmation)</span><input name="email" type="email" maxlength="254" placeholder="demo@example.com"></label>
+      <div class="checkout-summary"><span>Order total</span><strong id="checkout-total">EGP 0.00</strong></div>
+      <button class="checkout-button" id="place-order" type="submit">Place demo order</button>
+      <p class="form-message" id="checkout-message" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="success-dialog">
+    <div class="success-content"><div class="success-mark">✓</div><h2 id="success-title">Order placed</h2><p id="success-note">Your demo order was saved successfully.</p><div class="order-reference"><span>Order number</span><strong id="success-order-number"></strong></div><div class="order-reference"><span>Total</span><strong id="success-order-total"></strong></div><button class="checkout-button" id="success-close">Continue shopping</button></div>
+  </dialog>
+
+  <div class="toast-region" id="toast" aria-live="polite"></div>
+</body>
+</html>

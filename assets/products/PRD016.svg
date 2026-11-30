@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Cookware Set">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7eee2"/><stop offset="1" stop-color="#e8d7c2"/></linearGradient><filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<rect width="320" height="320" rx="18" fill="url(#bg)"/><ellipse cx="160" cy="250" rx="91" ry="13" fill="#8d7965" opacity=".18" filter="url(#shadow)"/>
+<g><ellipse cx="160" cy="175" rx="88" ry="27" fill="#263b36"/><path d="M72 175v-39q0-24 24-24h128q24 0 24 24v39" fill="#8b9b91" stroke="#52665e" stroke-width="5"/><path d="M248 143h30" stroke="#263b36" stroke-width="10" stroke-linecap="round"/><path d="M104 108q56-30 112 0" fill="none" stroke="#d5a17d" stroke-width="5"/></g><path d="M24 280h272" stroke="#d6c5b0" stroke-width="1" opacity=".7"/>
+</svg>

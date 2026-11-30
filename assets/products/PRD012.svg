@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Coffee Maker">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7eee2"/><stop offset="1" stop-color="#e8d7c2"/></linearGradient><filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<rect width="320" height="320" rx="18" fill="url(#bg)"/><ellipse cx="160" cy="250" rx="91" ry="13" fill="#8d7965" opacity=".18" filter="url(#shadow)"/>
+<g><rect x="98" y="76" width="124" height="145" rx="15" fill="#263b36"/><rect x="116" y="91" width="88" height="46" rx="8" fill="#d5a17d"/><path d="M130 156h60v48h-60z" fill="#e9dfd0"/><path d="M190 166h19v27h-19" fill="none" stroke="#263b36" stroke-width="7"/></g><path d="M24 280h272" stroke="#d6c5b0" stroke-width="1" opacity=".7"/>
+</svg>
